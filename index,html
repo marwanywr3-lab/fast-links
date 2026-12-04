@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>روابطي السريعة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-hover: #F5F3EE;
+      --text-primary: #1C1B18;
+      --text-secondary: #6E6B63;
+      --border: #E6E3DC;
+      --accent: #D97757;
+      --shadow: 0 4px 16px rgba(28, 27, 24, 0.04);
+      --icon-bg: #F3F1EC;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141413;
+      --surface: #1E1E1C;
+      --surface-hover: #262623;
+      --text-primary: #F4F3EF;
+      --text-secondary: #9E9B93;
+      --border: #2E2E2A;
+      --accent: #E08567;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+      --icon-bg: #292926;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+    }
+
+    .link-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .link-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--icon-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .icon-box img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+    }
+
+    .icon-fallback {
+      font-size: 1.3rem;
+      display: none;
+    }
+
+    .link-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .link-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .link-url {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-right: 10px;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>روابطي السريعة</h1>
+      <button class="theme-btn" id="themeToggle" aria-label="تبديل المظهر">🌙</button>
+    </header>
+
+    <div class="links-list" id="linksList"></div>
+  </div>
+
+  <script>
+    const sites = [
+      {
+        name: "Amazon",
+        url: "https://www.amazon.sa",
+        domain: "amazon.com",
+        fallback: "🛒"
+      },
+      {
+        name: "NotebookLM",
+        url: "https://notebooklm.google.com",
+        domain: "notebooklm.google.com",
+        fallback: "📓"
+      },
+      {
+        name: "Gemini",
+        url: "https://gemini.google.com",
+        domain: "gemini.google.com",
+        fallback: "✨"
+      },
+      {
+        name: "Spaceship",
+        url: "https://www.spaceship.com/",
+        domain: "spaceship.com",
+        fallback: "🚀"
+      }
+    ];
+
+    const linksList = document.getElementById("linksList");
+
+    sites.forEach((site) => {
+      const card = document.createElement("div");
+      card.className = "link-card";
+
+      const faviconUrl = `https://www.google.com/s2/favicons?domain=${site.domain}&sz=64`;
+
+      card.innerHTML = `
+        <a class="link-main" href="${site.url}" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box">
+            <img src="${faviconUrl}" alt="${site.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="icon-fallback">${site.fallback}</span>
+          </div>
+          <div class="link-info">
+            <span class="link-title">${site.name}</span>
+            <span class="link-url">${site.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+          </div>
+        </a>
+        <button class="copy-btn" data-url="${site.url}">نسخ</button>
+      `;
+
+      linksList.appendChild(card);
+    });
+
+    linksList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".copy-btn");
+      if (!btn) return;
+
+      const url = btn.getAttribute("data-url");
+      navigator.clipboard.writeText(url).then(() => {
+        const originalText = btn.textContent;
+        btn.textContent = "تم النسخ";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove("copied");
+        }, 1500);
+      });
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("quick-links-theme");
+
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeToggle.textContent = "☀️";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        themeToggle.textContent = "🌙";
+        localStorage.setItem("quick-links-theme", "light");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeToggle.textContent = "☀️";
+        localStorage.setItem("quick-links-theme", "dark");
+      }
+    });
+  </script>
+</body>
+</html>
